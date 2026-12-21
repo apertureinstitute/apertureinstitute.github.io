@@ -19,6 +19,15 @@ document.addEventListener('keydown',event=>{
 
 document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
 
+// Preselect the program when an inquiry starts from a program page.
+const programField=document.querySelector('#program');
+if(programField){
+  const requestedProgram=new URLSearchParams(window.location.search).get('program');
+  if(requestedProgram && Array.from(programField.options).some(option=>option.value===requestedProgram || option.textContent.trim()===requestedProgram)){
+    programField.value=requestedProgram;
+  }
+}
+
 const inquiryForm=document.querySelector('#inquiry-form');
 if(inquiryForm){
   const message=inquiryForm.querySelector('.form-message');
