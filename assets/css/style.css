@@ -29,3 +29,14 @@ footer{background:#101f33;color:#fff;padding:54px 0 24px}.foot-top{display:flex;
 /* APERTURE Institute brand mark */
 .brand-logo{display:block;width:42px;height:42px;object-fit:contain;flex:0 0 auto}
 @media(max-width:640px){.brand-logo{width:38px;height:38px}}
+
+/* Accessibility refinements */
+:root{--violet-text:#5148d4;--muted:#59677a}
+.kicker,.faq-group h3,.card-link{color:var(--violet-text)}
+.note,.foot-links a,.foot-links span{color:#536176}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--violet-text);outline-offset:3px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{border-color:var(--violet-text)}
+.form-message{min-height:1.5em;margin:0}
+.form-message[data-state="success"]{color:#27633d;font-weight:700}
+.form-message[data-state="error"]{color:#a12e2e;font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
