@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 1248" role="img" aria-labelledby="title">
+<title id="title">APERTURE Institute geometric A logo</title>
+<defs>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9B8BFF"/><stop offset="1" stop-color="#6C63FF"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#D8F58A"/><stop offset="1" stop-color="#C8F169"/></linearGradient>
+</defs>
+<g>
+ <path fill="#172D49" d="M348 796 565 362 627 490 471 796Z"/>
+ <path fill="url(#violet)" d="M614 213 773 558 663 522 568 336Z"/>
+ <path fill="url(#violet)" d="M663 522 789 559 963 908 825 908Z"/>
+ <path fill="url(#lime)" d="M328 796 838 796 789 846 280 883Z"/>
+ <path fill="url(#violet)" d="M280 908 552 908 429 1019 218 1019Z"/>
+ <path fill="#172D49" d="M702 710 825 908 553 908Z"/>
+ <path fill="#172D49" d="M825 908 963 908 1024 1019 888 1019Z"/>
+ <path fill="url(#violet)" d="M527 548 594 548 528 685 466 685Z"/>
+</g></svg>
