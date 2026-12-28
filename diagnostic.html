@@ -21,6 +21,43 @@
 .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.result-stat{background:#f6f6fa;padding:16px;border-radius:14px}.result-stat strong{display:block;font:700 24px "Manrope"}.result-stat span{font-size:12px;color:var(--muted)}
 .path-card{background:#f5f3ee;border-left:4px solid var(--lime);padding:20px;border-radius:0 14px 14px 0;margin:20px 0}.path-card h3{font-size:19px;margin-bottom:8px}.path-card p{margin:0;color:var(--muted)}
 .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+.report-hero{background:#f5f3ee;border:1px solid #e8e3d9;border-radius:20px;padding:24px;margin:20px 0 26px}
+.report-hero-top,.report-score-line,.report-skill-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.report-eyebrow,.report-insight-label{font:700 10px "Space Grotesk";letter-spacing:1.5px;color:#6C63FF;text-transform:uppercase}
+.report-status{font-size:11px;font-weight:700;color:#315b36;background:#e6f0e4;padding:6px 10px;border-radius:99px}
+.report-score-line{justify-content:flex-start;gap:18px;margin:16px 0 12px}
+.report-score-copy{font:700 17px "Manrope";color:#172D49}
+.report-track{height:8px;background:#e7e5eb;border-radius:99px;overflow:hidden;margin:10px 0}
+.report-fill{height:100%;background:#6C63FF;border-radius:99px;transition:width .35s}
+.report-desc{margin:10px 0 4px;color:#172D49;font-weight:600}
+.report-caveat,.report-percent{font-size:11px;color:var(--muted)}
+.report-section-title{font:700 19px "Manrope";margin:26px 0 12px}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}
+.report-skill{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}
+.report-skill-top strong{font-size:13px}.report-skill-top b{font:700 18px "Manrope";color:#172D49}
+.report-insights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.report-insight-card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.report-insight-card h3,.report-focus h3,.report-recommendation h3,.report-inquiry h3{font:700 18px "Manrope";margin:8px 0}
+.report-insight-card p,.report-recommendation p,.report-inquiry p{color:var(--muted);font-size:14px;margin:0}
+.report-details{border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0}
+.report-details summary{cursor:pointer;font-weight:700;color:#172D49}
+.report-review-list{margin-top:12px;display:grid;gap:12px}
+.report-review-item{border-top:1px solid var(--line);padding-top:11px}
+.report-review-item strong{font-size:12px;color:#6C63FF}
+.report-review-item p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.report-focus{background:#f5f3ee;border-left:4px solid #C8F169;border-radius:0 16px 16px 0;padding:20px;margin:20px 0}
+.report-focus-list{padding-left:20px;margin:12px 0 0;color:#465266;font-size:14px}
+.report-focus-list li{margin:7px 0}
+.report-recommendation{border:1px solid #dcd8f4;border-radius:18px;padding:22px;margin:20px 0;background:#faf9ff}
+.report-next-step{margin:14px 0!important;font-size:12px!important}
+.report-recommendation .btn{display:inline-block;margin-top:16px;text-decoration:none}
+.report-pref-body{padding-top:10px;color:var(--muted);font-size:13px}
+.report-pref-body p{margin:6px 0}
+.report-inquiry{background:#172D49;color:white;border-radius:18px;padding:22px;margin:20px 0}
+.report-inquiry h3{color:white}.report-inquiry p{color:#e3e8ef}
+.report-inquiry .btn{display:inline-block;margin-top:16px;background:#C8F169;color:#172D49;text-decoration:none}
+@media(max-width:560px){.report-grid{grid-template-columns:1fr}.report-insights{grid-template-columns:1fr}.report-hero{padding:18px}.report-score-line{gap:12px}.report-score-copy{font-size:14px}}
 @media(max-width:560px){.result-grid{grid-template-columns:1fr}.diag-actions .btn{min-width:0;flex:1}.diag-meta{font-size:11px}}
 </style>
 </head>
@@ -107,31 +144,56 @@ const actions=el("div","diag-actions");const back=el("button","btn secondary","�
 }
 function showResults(submitted){
 const skillQs=questions.slice(5),correct=skillQs.filter((q,i)=>answers[i+5]===q.a).length;
-const cats=["Grammar","Vocabulary","Reading"],stats={};cats.forEach(c=>{const group=skillQs.filter(q=>q.cat===c);stats[c]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length};});
-let band,desc,focus;
-if(correct<=4){band="Building foundations";desc="Your answers suggest that strengthening core language knowledge would be a useful first step.";focus="Build accuracy with essential and more complex grammar, develop vocabulary in context, and practise reading for main ideas and details.";}
-else if(correct<=8){band="Developing";desc="You show some control of English structures and meaning. A structured learning plan can help make your knowledge more consistent.";focus="Consolidate grammar patterns, expand precise vocabulary, and practise understanding how ideas connect in a text.";}
-else if(correct<=11){band="Progressing";desc="You demonstrate a good grasp of many language points. Focused practice can help address remaining gaps and improve precision.";focus="Refine complex grammar, develop vocabulary nuance, and practise reading for inference and argument.";}
-else{band="Strong performance on this diagnostic";desc="You answered most items correctly. Continue developing accuracy and apply your skills to longer, more demanding communication tasks.";focus="Extend advanced language use, broaden nuanced vocabulary, and engage with more complex reading.";}
+const cats=["Grammar","Vocabulary","Reading"],stats={};
+cats.forEach(cat=>{const group=skillQs.filter(q=>q.cat===cat);stats[cat]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length,items:group};});
+let band,desc;
+if(correct<=4){band="Building Foundations";desc="Your answers suggest that strengthening core English skills would be a helpful starting point.";}
+else if(correct<=8){band="Developing";desc="You demonstrate some control of English. A structured plan can help make your knowledge more consistent.";}
+else if(correct<=11){band="Progressing";desc="You show a good grasp of many language points. Focused practice can help improve accuracy and precision.";}
+else{band="Strong Performance";desc="You answered most questions correctly. Keep extending your skills through more demanding communication tasks.";}
 const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]],learning=questions[2].opts[answers[2]],time=questions[3].opts[answers[3]],availability=questions[4].opts[answers[4]];
-root.innerHTML="";root.append(el("div","diag-kicker",submitted?"ASSESSMENT RECEIVED BY APERTURE":"YOUR DIAGNOSTIC RESULTS"));root.append(el("h2","","Your next step starts here."));
-const score=el("div","result-score",String(correct));score.append(el("small",""," / 13"));root.append(score);root.append(el("div","result-band",band));root.append(el("p","",desc));
-const grid=el("div","result-grid");cats.forEach(c=>{const box=el("div","result-stat");box.append(el("strong","",stats[c].score+" / "+stats[c].total));box.append(el("span","",c));grid.append(box);});root.append(grid);
-const strength=Object.entries(stats).filter(([k,v])=>v.score/v.total>=.75).map(([k])=>k),needs=Object.entries(stats).filter(([k,v])=>v.score/v.total<.75).map(([k])=>k);
-const summary=el("div","path-card");summary.append(el("h3","","Your skills snapshot"));summary.append(el("p","",strength.length?"Areas showing relative strength: "+strength.join(", ")+".":"No clear relative strength emerged in this short assessment."));summary.append(el("p","",needs.length?"Areas to work on: "+needs.join(", ")+".":"Continue developing all three assessed areas through more demanding practice."));root.append(summary);
-const path=el("div","path-card");path.append(el("h3","","Suggested learning focus"));path.append(el("p","",focus));root.append(path);
-let program="APERTURE English",url="contact.html?program=APERTURE%20English",recommendation="A general English programme can help you strengthen language skills and build practical communication confidence.";
-if(goal==="IELTS preparation"||goal==="TOEFL preparation"||goal==="TOEIC preparation"){const exam=goal.split(" ")[0];program="Examination Preparation – "+exam;url="contact.html?program="+encodeURIComponent(program);recommendation="Your goal is "+exam+" preparation. Build the language areas identified above while developing the task skills and strategies required for your target test.";}
-else if(["Career development or employment","Workplace and business communication","Professional presentations and meetings"].includes(goal)){program="APERTURE Professional";url="contact.html?program=APERTURE%20Professional";recommendation="Focus on clear workplace communication, relevant professional vocabulary, and confident participation in work situations such as meetings and presentations.";}
-else if(goal==="Academic studies or education"){program="APERTURE English";recommendation="Strengthen academic vocabulary, grammar, and reading comprehension as a foundation for study. We can help identify a suitable learning path.";}
-else if(goal==="Another purpose"||goal==="I'm not sure yet"){recommendation="If your goal is still taking shape, APERTURE English is a useful starting point. Share your specific needs in an inquiry so the programme direction can be clarified.";}
-if(correct<=4&&program.startsWith("Examination"))recommendation+=" Your results also suggest that foundational English skills should be strengthened before or alongside intensive exam preparation.";
-const rec=el("div","path-card");rec.append(el("h3","","Your recommended learning direction"));rec.append(el("p","",recommendation));const programLink=el("a","btn","Explore "+program+" ↗");programLink.href=goal==="IELTS preparation"||goal==="TOEFL preparation"||goal==="TOEIC preparation"?"programs/examination-preparation.html":program==="APERTURE Professional"?"programs/professional.html":"programs/english.html";rec.append(programLink);root.append(rec);
-const prefs=el("div","path-card");prefs.append(el("h3","","Your learning preferences"));prefs.append(el("p","","Learning approach: "+learning));prefs.append(el("p","","Available study time: "+time+" per week"));prefs.append(el("p","","Live class availability: "+availability));prefs.append(el("p","","Goal timeline: "+timeline));root.append(prefs);
+const strength=Object.entries(stats).filter(([k,v])=>v.score/v.total>=.75).map(([k])=>k);
+const needs=Object.entries(stats).filter(([k,v])=>v.score/v.total<.75).map(([k])=>k);
+const missed=skillQs.map((q,i)=>({q,index:i+1})).filter(x=>answers[questions.indexOf(x.q)]!==x.q.a);
+const topics={Grammar:[],Vocabulary:[],Reading:[]};
+missed.forEach(({q})=>{let topic=q.q;if(q.cat==="Reading"){topic=q.q;}else{topic=q.why||q.q;}topics[q.cat].push(topic);});
+let focusLines=[];
+if(topics.Grammar.length)focusLines.push("Review the grammar points highlighted in your answers, then practise using them in your own sentences.");
+if(topics.Vocabulary.length)focusLines.push("Build vocabulary precision by studying meaning and usage in context.");
+if(topics.Reading.length)focusLines.push("Practise identifying main ideas, locating details, and making inferences from short texts.");
+if(!focusLines.length)focusLines=["Extend your skills with more challenging grammar, nuanced vocabulary, and longer reading texts."];
+root.innerHTML="";
+root.append(el("div","diag-kicker",submitted?"ASSESSMENT COMPLETE · RESULTS RECEIVED":"YOUR DIAGNOSTIC RESULTS"));
+root.append(el("h2","","Your English snapshot"));
+const hero=el("div","report-hero");
+const heroTop=el("div","report-hero-top");heroTop.append(el("span","report-eyebrow","YOUR OVERALL SCORE"));heroTop.append(el("span","report-status","Assessment complete"));hero.append(heroTop);
+const scoreLine=el("div","report-score-line");const score=el("div","result-score",String(correct));score.append(el("small",""," / 13"));scoreLine.append(score);scoreLine.append(el("div","report-score-copy",band));hero.append(scoreLine);
+const overallTrack=el("div","report-track"),overallFill=el("div","report-fill");overallFill.style.width=(correct/13*100)+"%";overallTrack.append(overallFill);hero.append(overallTrack);
+hero.append(el("p","report-desc",desc));hero.append(el("p","report-caveat","Performance snapshot only · not a CEFR level"));root.append(hero);
+root.append(el("h3","report-section-title","Your skill breakdown"));
+const grid=el("div","report-grid");
+cats.forEach(cat=>{const s=stats[cat],card=el("div","report-skill");const top=el("div","report-skill-top");top.append(el("strong","",cat));top.append(el("b","",s.score+"/"+s.total));card.append(top);const track=el("div","report-track"),fill=el("div","report-fill");fill.style.width=(s.score/s.total*100)+"%";track.append(fill);card.append(track);card.append(el("span","report-percent",Math.round(s.score/s.total*100)+"% correct"));grid.append(card);});root.append(grid);
+const insight=el("div","report-insights");
+const strengthCard=el("div","report-insight-card");strengthCard.append(el("div","report-insight-label","01 · YOUR STRENGTHS"));strengthCard.append(el("h3","","What went well"));strengthCard.append(el("p","",strength.length?"Your strongest area"+(strength.length>1?"s are ":" is ")+strength.join(", ")+". You show a good understanding of "+(strength.length===1?(strength[0]==="Vocabulary"?"word meaning and use in context":strength[0]==="Grammar"?"the grammar structures covered":"the reading skills assessed"):"the assessed skills in these areas")+".":"No single skill area stands out as a clear strength yet. This gives us a useful starting point for planning your practice."));insight.append(strengthCard);
+const needsCard=el("div","report-insight-card");needsCard.append(el("div","report-insight-label","02 · AREAS TO DEVELOP"));needsCard.append(el("h3","","Where to focus next"));needsCard.append(el("p","",needs.length?"Your results suggest giving more attention to "+needs.join(", ")+".":"You performed consistently across all three areas. The next step is to build greater depth and accuracy."));insight.append(needsCard);root.append(insight);
+if(missed.length){const detail=el("details","report-details");const summary=el("summary","","See the questions to review ("+missed.length+")");detail.append(summary);const list=el("div","report-review-list");missed.forEach(({q,index})=>{const item=el("div","report-review-item");item.append(el("strong","",q.cat+" · Question "+index));item.append(el("p","",q.why||"Review this question and the correct answer."));list.append(item);});detail.append(list);root.append(detail);}
+const path=el("div","report-focus");path.append(el("div","report-insight-label","YOUR PERSONAL PRACTICE PLAN"));path.append(el("h3","","A suggested learning focus"));const ul=el("ul","report-focus-list");focusLines.forEach(line=>ul.append(el("li","",line)));path.append(ul);root.append(path);
+let program="APERTURE English",programHref="programs/english.html",recommendation="Build greater grammatical accuracy while continuing to expand your vocabulary and reading skills.";
+if(["IELTS preparation","TOEFL preparation","TOEIC preparation"].includes(goal)){const exam=goal.split(" ")[0];program="Examination Preparation";programHref="programs/examination-preparation.html";recommendation="Your goal is "+exam+" preparation. Strengthen the language areas identified above while developing the task skills and strategies required for your target test.";}
+else if(["Career development or employment","Workplace and business communication","Professional presentations and meetings"].includes(goal)){program="APERTURE Professional";programHref="programs/professional.html";recommendation="Develop clear workplace communication, relevant professional vocabulary, and confidence in situations such as meetings, presentations, and professional interactions.";}
+else if(goal==="Academic studies or education"){recommendation="Strengthen academic vocabulary, grammar, and reading comprehension as a foundation for further study.";}
+else if(goal==="Another purpose"||goal==="I'm not sure yet"){recommendation="APERTURE English is a useful starting point while you clarify your goals. Tell us more about what you want to achieve and we can help identify a suitable direction.";}
+if(correct<=4&&program==="Examination Preparation")recommendation+=" Your results also suggest strengthening foundational English skills before or alongside intensive exam preparation.";
+const rec=el("div","report-recommendation");rec.append(el("div","report-insight-label","03 · YOUR RECOMMENDED LEARNING DIRECTION"));rec.append(el("h3","",program));rec.append(el("p","",recommendation));
+const next=el("p","report-next-step","Your goal: "+goal+". Suggested study approach: "+learning+".");
+rec.append(next);
+const programLink=el("a","btn","Explore This Programme ↗");programLink.href=programHref;rec.append(programLink);root.append(rec);
+const prefs=el("details","report-details");prefs.append(el("summary","","Your learning preferences"));const prefBody=el("div","report-pref-body");prefBody.append(el("p","","Weekly study time: "+time));prefBody.append(el("p","","Live class availability: "+availability));prefBody.append(el("p","","Goal timeline: "+timeline));prefs.append(prefBody);root.append(prefs);
+const inquiry=el("div","report-inquiry");inquiry.append(el("h3","","Ready for your next step?"));inquiry.append(el("p","","Tell us about your learning goals and we'll help you explore a suitable programme."));const inquiryLink=el("a","btn","Make an inquiry ↗");inquiryLink.href="contact.html?program="+encodeURIComponent(program);reportAppend(inquiry,inquiryLink);root.append(inquiry);
 root.append(el("p","diag-note","This assessment checks grammar, vocabulary, and reading only. It does not assess speaking, listening, or writing and is not an official CEFR placement or an official or predicted exam score."));
-root.append(el("p","",submitted?"Thank you. APERTURE has received your assessment and contact details. The team can review your goals, preferences, and skills snapshot before following up about your learning options.":"Ready to take the next step? Submit your assessment to share your results with APERTURE."));
 const actions=el("div","result-actions");const retry=el("button","btn secondary","Retake assessment");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
 }
+function reportAppend(parent,child){parent.append(child);}
 document.getElementById("beginBtn").addEventListener("click",()=>{step=0;render();});
 })();
 </script>
