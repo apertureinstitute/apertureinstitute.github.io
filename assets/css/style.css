@@ -40,3 +40,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .form-message[data-state="success"]{color:#27633d;font-weight:700}
 .form-message[data-state="error"]{color:#a12e2e;font-weight:700}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* APERTURE typography, scale and color consistency */
+:root{
+  --navy:#172D49;
+  --violet:#6C63FF;
+  --violet-text:#5148D4;
+  --lime:#C8F169;
+  --ivory:#F5F3EE;
+  --white:#FFFFFF;
+  --ink:#172D49;
+  --muted:#59677A;
+  --line:rgba(23,45,73,.14);
+  --soft:#EAE9E3;
+}
+body{font-size:16px;line-height:1.7}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.8px}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.08;letter-spacing:-1.8px}
+.home-hero h1{font-size:clamp(44px,5.8vw,70px)}
+.intro h2,.split h2{font-size:clamp(30px,3.5vw,42px);letter-spacing:-1.2px}
+.card h3{font-size:21px;letter-spacing:-.5px;line-height:1.25}
+.banner h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-1px}
+.hero p{font-size:17px;line-height:1.7}
+.intro p,.split p,.card p,.step p,.faq p{font-size:15.5px;line-height:1.7}
+.eyebrow,.kicker{font-size:10px;letter-spacing:2px}
+.links{font-size:13px}
+.nav-cta,.btn{font-size:14px}
+.card-link,.home-text-link,.home-learning-link a{font-size:13px}
+.field label{font-size:13px}
+.field input,.field select,.field textarea{font-size:15px}
+.note{font-size:13px}
+.foot-top p,.foot-links a,.foot-links span{font-size:13px}
+.foot-bottom{font-size:12px}
+.kicker,.faq-group h3,.card-link{color:var(--violet-text)}
+.links a:hover,.links a.active{color:var(--violet-text)}
+.icon{color:var(--violet-text)}
+@media(max-width:720px){
+  body{font-size:16px;line-height:1.65}
+  h1{font-size:clamp(36px,9vw,48px);letter-spacing:-1.2px}
+  .home-hero h1{font-size:clamp(38px,9.5vw,50px)}
+  .intro h2,.split h2{font-size:clamp(28px,7vw,34px)}
+  .card h3{font-size:20px}
+  .hero p{font-size:16px}
+  .intro p,.split p,.card p,.step p,.faq p{font-size:15px}
+  .links{font-size:15px}
+  .nav-cta,.btn{font-size:14px}
+  .eyebrow,.kicker{font-size:10px;letter-spacing:1.7px}
+  main section{padding:58px 0}
+}
