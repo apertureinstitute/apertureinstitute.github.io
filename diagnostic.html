@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Take the APERTURE English Diagnostic to receive an immediate placement guide and suggested learning path.">
+<meta name="theme-color" content="#172D49"><title>English Diagnostic | APERTURE Institute</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="canonical" href="https://apertureinstitute.github.io/diagnostic.html">
+<style>
+.diag-wrap{max-width:780px;margin:auto}.diag-shell{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px rgba(23,45,73,.06)}
+.diag-meta{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:14px}
+.progress-track{height:7px;background:#ececf3;border-radius:99px;overflow:hidden;margin-bottom:34px}.progress-fill{height:100%;width:0;background:var(--violet);border-radius:99px;transition:width .25s}
+.diag-kicker{font:700 11px "Space Grotesk";letter-spacing:2px;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
+.diag-shell h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}.diag-prompt{font-size:17px;color:var(--ink);font-weight:600;margin:24px 0}
+.answer-list{display:grid;gap:12px;margin:24px 0}.answer-option{display:flex;align-items:center;gap:13px;width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;color:var(--ink);cursor:pointer;transition:.18s}
+.answer-option:hover{border-color:var(--violet);background:#f8f7ff}.answer-option[aria-pressed=true]{border:2px solid var(--violet);background:#f2f0ff;padding:15px 17px}
+.option-dot{width:20px;height:20px;border:1.5px solid #aab2c0;border-radius:50%;flex:0 0 20px;display:grid;place-items:center}.answer-option[aria-pressed=true] .option-dot{border-color:var(--violet);background:var(--violet);box-shadow:inset 0 0 0 4px #fff}
+.diag-actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.diag-actions .btn{min-width:125px}.btn.secondary{background:#efeff5;color:var(--navy)}.btn.secondary:hover{background:#e3e2ef}
+.diag-note{font-size:12px;color:var(--muted);margin-top:18px}.result-score{font:800 clamp(48px,9vw,72px) "Manrope";letter-spacing:-3px;color:var(--navy);line-height:1}.result-score small{font-size:20px;letter-spacing:0;color:var(--muted)}
+.result-band{display:inline-block;background:#efedff;color:#5148d6;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;margin:14px 0}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.result-stat{background:#f6f6fa;padding:16px;border-radius:14px}.result-stat strong{display:block;font:700 24px "Manrope"}.result-stat span{font-size:12px;color:var(--muted)}
+.path-card{background:#f5f3ee;border-left:4px solid var(--lime);padding:20px;border-radius:0 14px 14px 0;margin:20px 0}.path-card h3{font-size:19px;margin-bottom:8px}.path-card p{margin:0;color:var(--muted)}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:560px){.result-grid{grid-template-columns:1fr}.diag-actions .btn{min-width:0;flex:1}.diag-meta{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html" aria-label="APERTURE Institute home"><img class="brand-logo" src="assets/images/aperture-logo.svg" alt="" aria-hidden="true"><span>APERTURE<small>INSTITUTE</small></span></a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false" onclick="toggleMenu()">☰</button><nav class="links" id="site-navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="learning-experience.html">Learning Experience</a><a href="faqs.html">FAQs</a><a class="nav-cta" href="contact.html">Make an inquiry ↗</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">APERTURE English</div><h1>Find your starting point.<br><em>Plan your next step.</em></h1><p>A short English diagnostic to help you understand your current strengths and identify what to work on next.</p></div></section>
+<section><div class="wrap diag-wrap"><div class="diag-shell" id="diagnostic" aria-live="polite">
+<div class="diag-kicker">English diagnostic</div><h2>See where your English is today.</h2>
+<p style="color:var(--muted)">Answer two questions about your goals, then complete 13 questions on grammar, vocabulary, and reading. It takes about 10 minutes. You’ll see your score and a suggested learning path as soon as you submit.</p>
+<p class="diag-note">This is a placement guide, not an official or predicted exam score.</p>
+<div class="diag-actions"><span></span><button class="btn" id="beginBtn" type="button">Begin assessment ↗</button></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot-top"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/images/aperture-logo.svg" alt="" aria-hidden="true"><span>APERTURE<small>INSTITUTE</small></span></a><p>Expanding knowledge. Empowering people. A modern online learning academy.</p></div><div class="foot-links"><div><strong>Explore</strong><a href="about.html">About us</a><a href="programs.html">Programs</a><a href="learning-experience.html">Learning experience</a></div><div><strong>Connect</strong><a href="faqs.html">FAQs</a><a href="contact.html">Contact & inquiries</a><a href="https://www.instagram.com/aperture_26/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></div><div class="foot-bottom"><span>© <span data-year></span> APERTURE Institute. All rights reserved.</span><span>Expanding knowledge. Empowering people.</span></div></div></footer>
+<script src="assets/js/main.js"></script>
+<script>
+(function(){
+const questions=[
+{type:"goal",title:"Why are you learning English?",opts:["An exam (IELTS, TOEFL or TOEIC)","Work or professional communication","Everyday or academic English","I'm not sure yet"]},
+{type:"timeline",title:"When would you like to reach your goal?",opts:["Within 3 months","In 3 to 6 months","In more than 6 months","No fixed date"]},
+{cat:"Grammar",q:"She ___ a teacher.",opts:["am","is","are"],a:1,why:"Use “is” with the third-person singular subject “she.”"},
+{cat:"Grammar",q:"I ___ breakfast at seven every day.",opts:["eat","eats","eating"],a:0,why:"Use the base form “eat” with “I” in the simple present."},
+{cat:"Grammar",q:"We ___ to the museum yesterday.",opts:["go","gone","went"],a:2,why:"“Yesterday” signals the simple past: “went.”"},
+{cat:"Grammar",q:"This bag is ___ than that one.",opts:["heavy","heavier","heaviest"],a:1,why:"Use the comparative form “heavier” when comparing two things."},
+{cat:"Grammar",q:"I have lived here ___ 2020.",opts:["since","for","from"],a:0,why:"Use “since” with a starting point in time."},
+{cat:"Grammar",q:"If it rains tomorrow, we ___ at home.",opts:["stayed","would stay","will stay"],a:2,why:"The first conditional uses present simple in the if-clause and “will” in the result clause."},
+{cat:"Vocabulary",q:"The meeting was ___ until Friday because the manager was away.",opts:["postponed","prevented","preserved"],a:0,why:"“Postponed” means delayed until a later time."},
+{cat:"Grammar",q:"By the time we arrived, the class ___.",opts:["has started","had started","was start"],a:1,why:"Use the past perfect for an action completed before another past action."},
+{cat:"Grammar",q:"Had I known about the deadline, I ___ earlier.",opts:["would apply","had applied","would have applied"],a:2,why:"This inverted third conditional uses “would have” + past participle."},
+{cat:"Vocabulary",q:"The findings are ___, so more research is needed before we decide.",opts:["conclusive","inconclusive","exclusive"],a:1,why:"“Inconclusive” means the findings do not provide a definite answer."},
+{cat:"Reading",passage:"Maria works in a hotel. She speaks with guests from many countries, and she can handle simple requests with ease. Longer phone calls are harder, especially when a guest is upset. To improve, she joined an online class that meets twice a week. She also records herself practising common situations. After two months, she still makes mistakes, but she no longer avoids answering the phone.",q:"What does Maria find difficult?",opts:["Simple requests","Longer phone calls","Meeting guests"],a:1,why:"The passage says longer phone calls are harder for Maria, especially when a guest is upset."},
+{cat:"Reading",q:"What does she do in addition to her class?",opts:["Records herself practising","Reads hotel manuals","Calls her classmates"],a:0,why:"She records herself practising common situations."},
+{cat:"Reading",q:"What can we conclude after two months?",opts:["Her English is now free of mistakes","She has stopped taking calls","She has become more willing to answer the phone"],a:2,why:"Although she still makes mistakes, she no longer avoids answering the phone."}
+];
+const root=document.getElementById("diagnostic");let step=0;const answers={};
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+function render(){
+const q=questions[step];root.innerHTML="";
+const meta=el("div","diag-meta");meta.append(el("span", "",step<2?"YOUR LEARNING GOALS":"ASSESSMENT"));meta.append(el("span","",step<2?(step+1)+" of 2":(step-1)+" of 13"));root.append(meta);
+const track=el("div","progress-track"),fill=el("div","progress-fill");fill.style.width=((step+1)/questions.length*100)+"%";track.append(fill);root.append(track);
+root.append(el("div","diag-kicker",step<2?"Getting started":q.cat));
+if(q.passage){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent=q.passage;root.append(passage);}
+root.append(el("h2","",step<2?"A little about your goal": "Question "+(step-1)));
+root.append(el("p","diag-prompt",q.title||q.q));
+const list=el("div","answer-list");
+q.opts.forEach((opt,i)=>{const b=el("button","answer-option");b.type="button";b.setAttribute("aria-pressed",answers[step]===i?"true":"false");b.append(el("span","option-dot"));b.append(el("span","",opt));b.addEventListener("click",()=>{answers[step]=i;render();});list.append(b);});root.append(list);
+const actions=el("div","diag-actions");const back=el("button","btn secondary","← Back");back.type="button";back.disabled=step===0;back.style.opacity=step===0?".45":"1";back.addEventListener("click",()=>{if(step>0){step--;render();}});actions.append(back);
+const next=el("button","btn",step===questions.length-1?"See my score ↗":"Next →");next.type="button";next.disabled=answers[step]===undefined;next.style.opacity=next.disabled?".45":"1";next.addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else showResults();});actions.append(next);root.append(actions);
+if(step>=2){root.append(el("p","diag-note","Choose the best answer. You can go back and change your responses before submitting."));}
+}
+function showResults(){
+const qs=questions.slice(2),correct=qs.filter((q,i)=>answers[i+2]===q.a).length;
+const cats=["Grammar","Vocabulary","Reading"],stats={};cats.forEach(c=>{const group=qs.filter(q=>q.cat===c);stats[c]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length};});
+let band,desc,focus;
+if(correct<=4){band="Building foundations";desc="Your answers suggest that you would benefit from strengthening core English structures and vocabulary before moving into more complex tasks.";focus="Build confidence with essential grammar, everyday vocabulary, and short reading passages.";}
+else if(correct<=8){band="Developing";desc="You show some control of common English patterns. A structured course can help make your knowledge more accurate and consistent.";focus="Consolidate grammar patterns, expand vocabulary in context, and practise understanding short texts.";}
+else if(correct<=11){band="Progressing";desc="You demonstrate a good grasp of many language points. Focused practice can help address gaps and improve precision.";focus="Refine more complex grammar, develop vocabulary nuance, and practise reading for detail and inference.";}
+else{band="Strong performance on this diagnostic";desc="You answered most items correctly. Continue developing accuracy and apply your skills to longer, more demanding communication tasks.";focus="Extend advanced language use, nuanced vocabulary, and deeper reading comprehension.";}
+const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]];
+root.innerHTML="";root.append(el("div","diag-kicker","Your diagnostic results"));root.append(el("h2","","Your next step starts here."));
+const score=el("div","result-score",String(correct));const small=el("small",""," / 13");score.append(small);root.append(score);root.append(el("div","result-band",band));root.append(el("p","",desc));
+const grid=el("div","result-grid");cats.forEach(c=>{const box=el("div","result-stat");box.append(el("strong","",stats[c].score+" / "+stats[c].total));box.append(el("span","",c));grid.append(box);});root.append(grid);
+const path=el("div","path-card");path.append(el("h3","","Suggested learning path"));path.append(el("p","",focus));root.append(path);
+let program="APERTURE English",url="contact.html?program=APERTURE%20English",recommendation="A general English course can help you strengthen your language foundation and build practical communication skills.";
+if(goal.startsWith("An exam")){program="Examination Preparation";url="contact.html?program=Examination%20Preparation";recommendation="Start by strengthening the language skills measured by your target test, then move into exam-specific task practice and strategies. Tell us whether you are preparing for IELTS, TOEFL, or TOEIC.";}
+else if(goal.startsWith("Work")){program="APERTURE Professional";url="contact.html?program=APERTURE%20Professional";recommendation="Focus on clear workplace communication, useful professional vocabulary, and confident participation in common work situations.";}
+const rec=el("div","path-card");rec.append(el("h3","","Program direction: "+program));rec.append(el("p","",recommendation));rec.append(el("p","diag-note","Your goal: "+goal+" · Target timeline: "+timeline));root.append(rec);
+root.append(el("p","diag-note","This is a placement guide based on 13 questions, not an official or predicted exam score. Your result is an indication of areas to explore, not a formal CEFR level."));
+const actions=el("div","result-actions");const inquire=el("a","btn","Explore this learning path ↗");inquire.href=url;actions.append(inquire);const retry=el("button","btn secondary","Retake diagnostic");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
+}
+document.getElementById("beginBtn").addEventListener("click",()=>{step=0;render();});
+})();
+</script>
+</body></html>
