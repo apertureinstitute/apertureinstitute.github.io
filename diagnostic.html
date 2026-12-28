@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Take the APERTURE English Diagnostic to receive an immediate placement guide and suggested learning path.">
+<meta name="description" content="Explore your English learning needs, preferences, strengths and areas for improvement with the APERTURE English diagnostic.">
 <meta name="theme-color" content="#172D49"><title>English Diagnostic | APERTURE Institute</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="canonical" href="https://apertureinstitute.github.io/diagnostic.html">
@@ -27,11 +27,11 @@
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html" aria-label="APERTURE Institute home"><img class="brand-logo" src="assets/images/aperture-logo.svg" alt="" aria-hidden="true"><span>APERTURE<small>INSTITUTE</small></span></a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false" onclick="toggleMenu()">☰</button><nav class="links" id="site-navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="learning-experience.html">Learning Experience</a><a href="faqs.html">FAQs</a><a class="nav-cta" href="contact.html">Make an inquiry ↗</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">APERTURE English</div><h1>Find your starting point.<br><em>Plan your next step.</em></h1><p>A short English diagnostic to help you understand your current strengths and identify what to work on next.</p></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">APERTURE English</div><h1>Find your English starting point.<br><em>Plan your next step.</em></h1><p>Explore your learning needs, discover your strengths and identify areas to improve.</p></div></section>
 <section><div class="wrap diag-wrap"><div class="diag-shell" id="diagnostic" aria-live="polite">
-<div class="diag-kicker">English diagnostic</div><h2>See where your English is today.</h2>
-<p style="color:var(--muted)">Answer two questions about your goals, then complete 13 questions on grammar, vocabulary, and reading. It takes about 10 minutes. You’ll see your score and a suggested learning path as soon as you submit.</p>
-<p class="diag-note">This is a placement guide, not an official or predicted exam score.</p>
+<div class="diag-kicker">English needs & skills assessment</div><h2>See what your next learning step could be.</h2>
+<p style="color:var(--muted)">Answer five short questions about your goals and learning preferences, then complete 13 English questions covering grammar, vocabulary, and reading. It takes about 10–15 minutes. You’ll receive an instant skills snapshot and a suggested learning direction.</p>
+<p class="diag-note">This is a learning guide, not an official placement or predicted exam score. Speaking, listening, and writing are not assessed.</p>
 <div class="diag-actions"><span></span><button class="btn" id="beginBtn" type="button">Begin assessment ↗</button></div>
 </div></div></section>
 </main>
@@ -40,57 +40,67 @@
 <script>
 (function(){
 const questions=[
-{type:"goal",title:"Why are you learning English?",opts:["An exam (IELTS, TOEFL or TOEIC)","Work or professional communication","Everyday or academic English","I'm not sure yet"]},
-{type:"timeline",title:"When would you like to reach your goal?",opts:["Within 3 months","In 3 to 6 months","In more than 6 months","No fixed date"]},
-{cat:"Grammar",q:"She ___ a teacher.",opts:["am","is","are"],a:1,why:"Use “is” with the third-person singular subject “she.”"},
-{cat:"Grammar",q:"I ___ breakfast at seven every day.",opts:["eat","eats","eating"],a:0,why:"Use the base form “eat” with “I” in the simple present."},
-{cat:"Grammar",q:"We ___ to the museum yesterday.",opts:["go","gone","went"],a:2,why:"“Yesterday” signals the simple past: “went.”"},
-{cat:"Grammar",q:"This bag is ___ than that one.",opts:["heavy","heavier","heaviest"],a:1,why:"Use the comparative form “heavier” when comparing two things."},
-{cat:"Grammar",q:"I have lived here ___ 2020.",opts:["since","for","from"],a:0,why:"Use “since” with a starting point in time."},
-{cat:"Grammar",q:"If it rains tomorrow, we ___ at home.",opts:["stayed","would stay","will stay"],a:2,why:"The first conditional uses present simple in the if-clause and “will” in the result clause."},
-{cat:"Vocabulary",q:"The meeting was ___ until Friday because the manager was away.",opts:["postponed","prevented","preserved"],a:0,why:"“Postponed” means delayed until a later time."},
-{cat:"Grammar",q:"By the time we arrived, the class ___.",opts:["has started","had started","was start"],a:1,why:"Use the past perfect for an action completed before another past action."},
-{cat:"Grammar",q:"Had I known about the deadline, I ___ earlier.",opts:["would apply","had applied","would have applied"],a:2,why:"This inverted third conditional uses “would have” + past participle."},
-{cat:"Vocabulary",q:"The findings are ___, so more research is needed before we decide.",opts:["conclusive","inconclusive","exclusive"],a:1,why:"“Inconclusive” means the findings do not provide a definite answer."},
-{cat:"Reading",passage:"Maria works in a hotel. She speaks with guests from many countries, and she can handle simple requests with ease. Longer phone calls are harder, especially when a guest is upset. To improve, she joined an online class that meets twice a week. She also records herself practising common situations. After two months, she still makes mistakes, but she no longer avoids answering the phone.",q:"What does Maria find difficult?",opts:["Simple requests","Longer phone calls","Meeting guests"],a:1,why:"The passage says longer phone calls are harder for Maria, especially when a guest is upset."},
-{cat:"Reading",q:"What does she do in addition to her class?",opts:["Records herself practising","Reads hotel manuals","Calls her classmates"],a:0,why:"She records herself practising common situations."},
-{cat:"Reading",q:"What can we conclude after two months?",opts:["Her English is now free of mistakes","She has stopped taking calls","She has become more willing to answer the phone"],a:2,why:"Although she still makes mistakes, she no longer avoids answering the phone."}
+{type:"goal",section:"Your goals",title:"What do you need English for?",opts:["Everyday communication","Academic studies or education","IELTS preparation","TOEFL preparation","TOEIC preparation","Career development or employment","Workplace and business communication","Professional presentations and meetings","Another purpose","I'm not sure yet"]},
+{type:"timeline",section:"Your goals",title:"When would you like to work toward this goal?",opts:["Within 1 month","Within 3 months","Within 6 months","Within 1 year","No specific deadline"]},
+{type:"learning",section:"Your learning preferences",title:"How would you prefer to learn?",opts:["Live online classes with a teacher","Self-paced learning modules","A combination of live classes and self-paced learning","I'm open to recommendations"]},
+{type:"time",section:"Your learning preferences",title:"How much time can you dedicate to learning English each week?",opts:["Less than 2 hours","2–4 hours","5–7 hours","8 hours or more"]},
+{type:"availability",section:"Your learning preferences",title:"When are you usually available for live classes?",opts:["Weekday mornings","Weekday afternoons","Weekday evenings","Weekends","Flexible schedule"]},
+{cat:"Grammar",q:"Despite ___ exhausted after the journey, Lena joined the evening discussion.",opts:["be","being","was"],a:1,why:"After the preposition “despite,” use a noun or gerund. “Being exhausted” is the correct form."},
+{cat:"Grammar",q:"Neither the department head nor the employees ___ aware of the revised procedure.",opts:["was","were","has been"],a:1,why:"With “neither…nor,” the verb generally agrees with the nearer subject. “Employees” is plural, so use “were.”"},
+{cat:"Grammar",q:"If the team ___ the data more carefully, it would not have reached that conclusion.",opts:["examined","had examined","would examine"],a:1,why:"This is a third conditional: “if” + past perfect, followed by “would have” + past participle."},
+{cat:"Grammar",q:"The report, ___ findings were presented yesterday, will be published next week.",opts:["which","whose","who"],a:1,why:"“Whose” shows possession. The findings belong to the report."},
+{cat:"Grammar",q:"No sooner ___ the presentation than the audience began asking questions.",opts:["she had finished","had she finished","she finished"],a:1,why:"“No sooner” at the beginning of a clause triggers inversion: auxiliary + subject + past participle."},
+{cat:"Vocabulary",q:"The new guidelines are intended to ___ the risk of errors during data entry.",opts:["mitigate","provoke","sustain"],a:0,why:"“Mitigate” means to make something less severe or harmful."},
+{cat:"Vocabulary",q:"The director gave only a ___ answer, explaining that the final decision had not yet been made.",opts:["definitive","tentative","redundant"],a:1,why:"A “tentative” answer is cautious or provisional, rather than final."},
+{cat:"Vocabulary",q:"There is a clear ___ between the figures in the summary and those in the original report.",opts:["consensus","discrepancy","incentive"],a:1,why:"A “discrepancy” is a difference or inconsistency between pieces of information."},
+{cat:"Vocabulary",q:"The course allows participants to ___ additional time to the areas they find most challenging.",opts:["allocate","withdraw","convey"],a:0,why:"“Allocate” means to assign or distribute something for a particular purpose."},
+{cat:"Reading",passage:"Several cities have begun expanding their tree-planting programmes in response to rising summer temperatures. Trees can provide shade and cool surrounding streets, but simply increasing the number planted does not guarantee lasting benefits. Young trees need regular watering, suitable soil and protection from damage. In one city, officials found that survival rates were much higher in neighbourhoods where residents helped care for newly planted trees. The city is now considering small community grants to support this work. Some critics argue that public funds should instead be spent on larger infrastructure projects. Supporters respond that neighbourhood planting is not a substitute for infrastructure, but a relatively low-cost measure that can complement it.",q:"What is the central point of the passage?",opts:["Tree-planting programmes succeed mainly when cities plant as many trees as possible.","Planting trees can help cities, but long-term care is essential to their success.","Infrastructure projects are less useful than neighbourhood planting.","Residents should be solely responsible for maintaining public trees."],a:1,why:"The passage acknowledges the benefits of trees but emphasizes that planting alone is insufficient; ongoing care affects whether trees survive."},
+{cat:"Reading",q:"Why does the passage mention the city where residents helped care for newly planted trees?",opts:["To provide an example of how community involvement can improve survival rates","To show that public officials are unable to maintain green spaces","To argue that grants are more effective than infrastructure spending","To compare the costs of planting trees in different neighbourhoods"],a:0,why:"The example supports the point that community involvement can make tree-planting programmes more successful."},
+{cat:"Reading",q:"In the final sentence, what does “it” refer to?",opts:["The community grant","Neighbourhood planting","Infrastructure","Public funding"],a:2,why:"The sentence says neighbourhood planting can complement “it”; the nearest relevant idea is infrastructure."},
+{cat:"Reading",q:"Which statement would the supporters most likely agree with?",opts:["Tree planting should replace major infrastructure investment.","Community participation can contribute to, but not solve alone, urban heat challenges.","Only neighbourhoods with active residents should receive trees.","The city should stop funding projects until survival rates improve."],a:1,why:"Supporters explicitly describe neighbourhood planting as a complementary measure, not a replacement for infrastructure."}
 ];
 const root=document.getElementById("diagnostic");let step=0;const answers={};
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 function render(){
 const q=questions[step];root.innerHTML="";
-const meta=el("div","diag-meta");meta.append(el("span", "",step<2?"YOUR LEARNING GOALS":"ASSESSMENT"));meta.append(el("span","",step<2?(step+1)+" of 2":(step-1)+" of 13"));root.append(meta);
+const meta=el("div","diag-meta");meta.append(el("span","",q.section.toUpperCase()));meta.append(el("span","",(step+1)+" of "+questions.length));root.append(meta);
 const track=el("div","progress-track"),fill=el("div","progress-fill");fill.style.width=((step+1)/questions.length*100)+"%";track.append(fill);root.append(track);
-root.append(el("div","diag-kicker",step<2?"Getting started":q.cat));
-if(q.cat==="Reading"){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent="Maria works in a hotel. She speaks with guests from many countries, and she can handle simple requests with ease. Longer phone calls are harder, especially when a guest is upset. To improve, she joined an online class that meets twice a week. She also records herself practising common situations. After two months, she still makes mistakes, but she no longer avoids answering the phone.";root.append(passage);}
-root.append(el("h2","",step<2?"A little about your goal": "Question "+(step-1)));
+root.append(el("div","diag-kicker",step<5?"YOUR LEARNING PROFILE":q.cat+" · ENGLISH SKILLS"));
+if(q.cat==="Reading"){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent=questions.find(x=>x.passage).passage;root.append(passage);}
+root.append(el("h2","",step<5?"A little about your learning": "Question "+(step-4)));
 root.append(el("p","diag-prompt",q.title||q.q));
 const list=el("div","answer-list");
 q.opts.forEach((opt,i)=>{const b=el("button","answer-option");b.type="button";b.setAttribute("aria-pressed",answers[step]===i?"true":"false");b.append(el("span","option-dot"));b.append(el("span","",opt));b.addEventListener("click",()=>{answers[step]=i;render();});list.append(b);});root.append(list);
 const actions=el("div","diag-actions");const back=el("button","btn secondary","← Back");back.type="button";back.disabled=step===0;back.style.opacity=step===0?".45":"1";back.addEventListener("click",()=>{if(step>0){step--;render();}});actions.append(back);
-const next=el("button","btn",step===questions.length-1?"See my score ↗":"Next →");next.type="button";next.disabled=answers[step]===undefined;next.style.opacity=next.disabled?".45":"1";next.addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else showResults();});actions.append(next);root.append(actions);
-if(step>=2){root.append(el("p","diag-note","Choose the best answer. You can go back and change your responses before submitting."));}
+const next=el("button","btn",step===questions.length-1?"See my results ↗":"Next →");next.type="button";next.disabled=answers[step]===undefined;next.style.opacity=next.disabled?".45":"1";next.addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else showResults();});actions.append(next);root.append(actions);
+root.append(el("p","diag-note",step<5?"Your learning preferences help us understand what kind of arrangement may suit you. They do not affect your English skills score.":"Choose the best answer. You can go back and change your responses before submitting."));
 }
 function showResults(){
-const qs=questions.slice(2),correct=qs.filter((q,i)=>answers[i+2]===q.a).length;
-const cats=["Grammar","Vocabulary","Reading"],stats={};cats.forEach(c=>{const group=qs.filter(q=>q.cat===c);stats[c]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length};});
+const skillQs=questions.slice(5),correct=skillQs.filter((q,i)=>answers[i+5]===q.a).length;
+const cats=["Grammar","Vocabulary","Reading"],stats={};cats.forEach(c=>{const group=skillQs.filter(q=>q.cat===c);stats[c]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length};});
 let band,desc,focus;
-if(correct<=4){band="Building foundations";desc="Your answers suggest that you would benefit from strengthening core English structures and vocabulary before moving into more complex tasks.";focus="Build confidence with essential grammar, everyday vocabulary, and short reading passages.";}
-else if(correct<=8){band="Developing";desc="You show some control of common English patterns. A structured course can help make your knowledge more accurate and consistent.";focus="Consolidate grammar patterns, expand vocabulary in context, and practise understanding short texts.";}
-else if(correct<=11){band="Progressing";desc="You demonstrate a good grasp of many language points. Focused practice can help address gaps and improve precision.";focus="Refine more complex grammar, develop vocabulary nuance, and practise reading for detail and inference.";}
-else{band="Strong performance on this diagnostic";desc="You answered most items correctly. Continue developing accuracy and apply your skills to longer, more demanding communication tasks.";focus="Extend advanced language use, nuanced vocabulary, and deeper reading comprehension.";}
-const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]];
-root.innerHTML="";root.append(el("div","diag-kicker","Your diagnostic results"));root.append(el("h2","","Your next step starts here."));
-const score=el("div","result-score",String(correct));const small=el("small",""," / 13");score.append(small);root.append(score);root.append(el("div","result-band",band));root.append(el("p","",desc));
+if(correct<=4){band="Building foundations";desc="Your answers suggest that strengthening core language knowledge would be a useful first step.";focus="Build accuracy with essential and more complex grammar, develop vocabulary in context, and practise reading for main ideas and details.";}
+else if(correct<=8){band="Developing";desc="You show some control of English structures and meaning. A structured learning plan can help make your knowledge more consistent.";focus="Consolidate grammar patterns, expand precise vocabulary, and practise understanding how ideas connect in a text.";}
+else if(correct<=11){band="Progressing";desc="You demonstrate a good grasp of many language points. Focused practice can help address remaining gaps and improve precision.";focus="Refine complex grammar, develop vocabulary nuance, and practise reading for inference and argument.";}
+else{band="Strong performance on this diagnostic";desc="You answered most items correctly. Continue developing accuracy and apply your skills to longer, more demanding communication tasks.";focus="Extend advanced language use, broaden nuanced vocabulary, and engage with more complex reading.";}
+const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]],learning=questions[2].opts[answers[2]],time=questions[3].opts[answers[3]],availability=questions[4].opts[answers[4]];
+root.innerHTML="";root.append(el("div","diag-kicker","YOUR DIAGNOSTIC RESULTS"));root.append(el("h2","","Your next step starts here."));
+const score=el("div","result-score",String(correct));score.append(el("small",""," / 13"));root.append(score);root.append(el("div","result-band",band));root.append(el("p","",desc));
 const grid=el("div","result-grid");cats.forEach(c=>{const box=el("div","result-stat");box.append(el("strong","",stats[c].score+" / "+stats[c].total));box.append(el("span","",c));grid.append(box);});root.append(grid);
-const path=el("div","path-card");path.append(el("h3","","Suggested learning path"));path.append(el("p","",focus));root.append(path);
-let program="APERTURE English",url="contact.html?program=APERTURE%20English",recommendation="A general English course can help you strengthen your language foundation and build practical communication skills.";
-if(goal.startsWith("An exam")){program="Examination Preparation";url="contact.html?program=Examination%20Preparation";recommendation="Start by strengthening the language skills measured by your target test, then move into exam-specific task practice and strategies. Tell us whether you are preparing for IELTS, TOEFL, or TOEIC.";}
-else if(goal.startsWith("Work")){program="APERTURE Professional";url="contact.html?program=APERTURE%20Professional";recommendation="Focus on clear workplace communication, useful professional vocabulary, and confident participation in common work situations.";}
-const rec=el("div","path-card");rec.append(el("h3","","Program direction: "+program));rec.append(el("p","",recommendation));rec.append(el("p","diag-note","Your goal: "+goal+" · Target timeline: "+timeline));root.append(rec);
-root.append(el("p","diag-note","This is a placement guide based on 13 questions, not an official or predicted exam score. Your result is an indication of areas to explore, not a formal CEFR level."));
-const actions=el("div","result-actions");const inquire=el("a","btn","Explore this learning path ↗");inquire.href=url;actions.append(inquire);const retry=el("button","btn secondary","Retake diagnostic");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
+const strength=Object.entries(stats).filter(([k,v])=>v.score/v.total>=.75).map(([k])=>k),needs=Object.entries(stats).filter(([k,v])=>v.score/v.total<.75).map(([k])=>k);
+const summary=el("div","path-card");summary.append(el("h3","","Your skills snapshot"));summary.append(el("p","",strength.length?"Areas showing relative strength: "+strength.join(", ")+".":"No clear relative strength emerged in this short assessment."));summary.append(el("p","",needs.length?"Areas to work on: "+needs.join(", ")+".":"Continue developing all three assessed areas through more demanding practice."));root.append(summary);
+const path=el("div","path-card");path.append(el("h3","","Suggested learning focus"));path.append(el("p","",focus));root.append(path);
+let program="APERTURE English",url="contact.html?program=APERTURE%20English",recommendation="A general English programme can help you strengthen language skills and build practical communication confidence.";
+if(goal==="IELTS preparation"||goal==="TOEFL preparation"||goal==="TOEIC preparation"){const exam=goal.split(" ")[0];program="Examination Preparation – "+exam;url="contact.html?program="+encodeURIComponent(program);recommendation="Your goal is "+exam+" preparation. Build the language areas identified above while developing the task skills and strategies required for your target test.";}
+else if(["Career development or employment","Workplace and business communication","Professional presentations and meetings"].includes(goal)){program="APERTURE Professional";url="contact.html?program=APERTURE%20Professional";recommendation="Focus on clear workplace communication, relevant professional vocabulary, and confident participation in work situations such as meetings and presentations.";}
+else if(goal==="Academic studies or education"){program="APERTURE English";recommendation="Strengthen academic vocabulary, grammar, and reading comprehension as a foundation for study. We can help identify a suitable learning path.";}
+else if(goal==="Another purpose"||goal==="I'm not sure yet"){recommendation="If your goal is still taking shape, APERTURE English is a useful starting point. Share your specific needs in an inquiry so the programme direction can be clarified.";}
+if(correct<=4&&program.startsWith("Examination"))recommendation+=" Your results also suggest that foundational English skills should be strengthened before or alongside intensive exam preparation.";
+const rec=el("div","path-card");rec.append(el("h3","","Suggested programme: "+program));rec.append(el("p","",recommendation));root.append(rec);
+const prefs=el("div","path-card");prefs.append(el("h3","","Your learning preferences"));prefs.append(el("p","","Learning approach: "+learning));prefs.append(el("p","","Available study time: "+time+" per week"));prefs.append(el("p","","Live class availability: "+availability));prefs.append(el("p","","Goal timeline: "+timeline));root.append(prefs);
+root.append(el("p","diag-note","This assessment checks grammar, vocabulary, and reading only. It does not assess speaking, listening, or writing and is not an official CEFR placement or an official or predicted exam score."));
+root.append(el("p","","Ready to take the next step? Share these results and your learning preferences when you send an inquiry. APERTURE can use them to help identify a suitable learning programme."));
+const actions=el("div","result-actions");const inquire=el("a","btn","Make an inquiry ↗");inquire.href=url;actions.append(inquire);const retry=el("button","btn secondary","Retake assessment");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
 }
 document.getElementById("beginBtn").addEventListener("click",()=>{step=0;render();});
 })();
