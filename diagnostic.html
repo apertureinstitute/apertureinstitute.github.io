@@ -63,7 +63,7 @@ const q=questions[step];root.innerHTML="";
 const meta=el("div","diag-meta");meta.append(el("span", "",step<2?"YOUR LEARNING GOALS":"ASSESSMENT"));meta.append(el("span","",step<2?(step+1)+" of 2":(step-1)+" of 13"));root.append(meta);
 const track=el("div","progress-track"),fill=el("div","progress-fill");fill.style.width=((step+1)/questions.length*100)+"%";track.append(fill);root.append(track);
 root.append(el("div","diag-kicker",step<2?"Getting started":q.cat));
-if(q.passage){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent=q.passage;root.append(passage);}
+if(q.cat==="Reading"){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent="Maria works in a hotel. She speaks with guests from many countries, and she can handle simple requests with ease. Longer phone calls are harder, especially when a guest is upset. To improve, she joined an online class that meets twice a week. She also records herself practising common situations. After two months, she still makes mistakes, but she no longer avoids answering the phone.";root.append(passage);}
 root.append(el("h2","",step<2?"A little about your goal": "Question "+(step-1)));
 root.append(el("p","diag-prompt",q.title||q.q));
 const list=el("div","answer-list");
