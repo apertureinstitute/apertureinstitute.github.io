@@ -63,7 +63,7 @@ const root=document.getElementById("diagnostic");let step=0;const answers={};
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 function render(){
 const q=questions[step];root.innerHTML="";
-const meta=el("div","diag-meta");meta.append(el("span","",q.section.toUpperCase()));meta.append(el("span","",(step+1)+" of "+questions.length));root.append(meta);
+const meta=el("div","diag-meta");meta.append(el("span","",(q.section||q.cat||"English skills").toUpperCase()));meta.append(el("span","",(step+1)+" of "+questions.length));root.append(meta);
 const track=el("div","progress-track"),fill=el("div","progress-fill");fill.style.width=((step+1)/questions.length*100)+"%";track.append(fill);root.append(track);
 root.append(el("div","diag-kicker",step<5?"YOUR LEARNING PROFILE":q.cat+" · ENGLISH SKILLS"));
 if(q.cat==="Reading"){const passage=el("div","path-card");passage.style.borderLeftColor="var(--violet)";passage.textContent=questions.find(x=>x.passage).passage;root.append(passage);}
