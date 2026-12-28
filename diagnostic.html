@@ -72,10 +72,40 @@ root.append(el("p","diag-prompt",q.title||q.q));
 const list=el("div","answer-list");
 q.opts.forEach((opt,i)=>{const b=el("button","answer-option");b.type="button";b.setAttribute("aria-pressed",answers[step]===i?"true":"false");b.append(el("span","option-dot"));b.append(el("span","",opt));b.addEventListener("click",()=>{answers[step]=i;render();});list.append(b);});root.append(list);
 const actions=el("div","diag-actions");const back=el("button","btn secondary","← Back");back.type="button";back.disabled=step===0;back.style.opacity=step===0?".45":"1";back.addEventListener("click",()=>{if(step>0){step--;render();}});actions.append(back);
-const next=el("button","btn",step===questions.length-1?"See my results ↗":"Next →");next.type="button";next.disabled=answers[step]===undefined;next.style.opacity=next.disabled?".45":"1";next.addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else showResults();});actions.append(next);root.append(actions);
+const next=el("button","btn",step===questions.length-1?"Continue ↗":"Next →");next.type="button";next.disabled=answers[step]===undefined;next.style.opacity=next.disabled?".45":"1";next.addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else renderSubmission();});actions.append(next);root.append(actions);
 root.append(el("p","diag-note",step<5?"Your learning preferences help us understand what kind of arrangement may suit you. They do not affect your English skills score.":"Choose the best answer. You can go back and change your responses before submitting."));
 }
-function showResults(){
+function renderSubmission(){
+root.innerHTML="";
+root.append(el("div","diag-kicker","ONE LAST STEP"));
+root.append(el("h2","","Where can APERTURE send your assessment?"));
+root.append(el("p","","Submit your contact details with your answers. APERTURE Institute will receive your learning profile and assessment results so the team can follow up about a suitable programme."));
+const form=el("form","answer-list");form.id="assessment-submit";form.noValidate=false;
+function field(labelText,name,type,placeholder,required=true){const wrap=el("div","field");const label=el("label","",labelText+(required?" *":""));const input=el("input","");input.name=name;input.type=type;input.placeholder=placeholder||"";if(required)input.required=true;input.autocomplete=name==="email"?"email":name==="full_name"?"name":"country-name";label.htmlFor="assessment-"+name;input.id=label.htmlFor;wrap.append(label,input);return wrap;}
+form.append(field("Full name","full_name","text","Your full name"));
+form.append(field("Email address","email","email","you@example.com"));
+form.append(field("Country","country","text","Your country"));
+const consentWrap=el("div","field");const consentLabel=el("label","");const consent=el("input","");consent.type="checkbox";consent.name="consent";consent.required=true;consent.style.marginRight="9px";consentLabel.append(consent,document.createTextNode("I agree to share my assessment responses and results with APERTURE Institute so the team can respond to my learning inquiry."));consentWrap.append(consentLabel);form.append(consentWrap);
+const privacy=el("p","diag-note","Your information will be used to respond to your inquiry and provide relevant programme information. The assessment is not an official CEFR placement test. See the Privacy Notice on our Contact page.");form.append(privacy);
+const status=el("p","diag-note","All fields marked * are required.");status.setAttribute("aria-live","polite");form.append(status);
+const submit=el("button","btn","Submit assessment & view results ↗");submit.type="submit";form.append(submit);
+form.addEventListener("submit",async e=>{
+e.preventDefault();if(!form.reportValidity())return;
+submit.disabled=true;submit.textContent="Submitting…";status.textContent="Sending your assessment securely…";
+const skillQs=questions.slice(5),correct=skillQs.filter((q,i)=>answers[i+5]===q.a).length;
+const categories=["Grammar","Vocabulary","Reading"],stats={};categories.forEach(cat=>{const group=skillQs.filter(q=>q.cat===cat);stats[cat]=group.filter(q=>answers[questions.indexOf(q)]===q.a).length;});
+const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]],learning=questions[2].opts[answers[2]],time=questions[3].opts[answers[3]],availability=questions[4].opts[answers[4]];
+let programme="APERTURE English";if(["IELTS preparation","TOEFL preparation","TOEIC preparation"].includes(goal))programme="Examination Preparation – "+goal.split(" ")[0];else if(["Career development or employment","Workplace and business communication","Professional presentations and meetings"].includes(goal))programme="APERTURE Professional";
+const data=new FormData(form);data.append("_subject","New APERTURE English Assessment Submission");data.append("source","APERTURE English Needs & Skills Assessment");data.append("goal",goal);data.append("goal_timeline",timeline);data.append("learning_preference",learning);data.append("weekly_study_time",time);data.append("live_class_availability",availability);data.append("overall_score",correct+" / 13");data.append("grammar_score",stats.Grammar+" / 5");data.append("vocabulary_score",stats.Vocabulary+" / 4");data.append("reading_score",stats.Reading+" / 4");data.append("suggested_programme",programme);
+questions.forEach((q,i)=>{data.append("Q"+(i+1)+" - "+(q.title||q.q),q.opts[answers[i]]);if(q.cat)data.append("Q"+(i+1)+" correct",answers[i]===q.a?"Yes":"No");});
+try{const response=await fetch("https://formspree.io/f/meakovoa",{method:"POST",body:data,headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Submission was not accepted. Please try again.");const result=await response.json();if(result.errors)throw new Error(result.errors.map(x=>x.message).join(" "));
+showResults(true);
+}catch(err){status.textContent="We couldn't submit your assessment. Please check your connection and try again. Your answers are still here.";submit.disabled=false;submit.textContent="Try submission again ↗";}
+});
+root.append(form);
+const actions=el("div","diag-actions");const back=el("button","btn secondary","← Back");back.type="button";back.addEventListener("click",()=>{step=questions.length-1;render();});actions.append(back);root.append(actions);
+}
+function showResults(submitted){
 const skillQs=questions.slice(5),correct=skillQs.filter((q,i)=>answers[i+5]===q.a).length;
 const cats=["Grammar","Vocabulary","Reading"],stats={};cats.forEach(c=>{const group=skillQs.filter(q=>q.cat===c);stats[c]={score:group.filter(q=>answers[questions.indexOf(q)]===q.a).length,total:group.length};});
 let band,desc,focus;
@@ -84,7 +114,7 @@ else if(correct<=8){band="Developing";desc="You show some control of English str
 else if(correct<=11){band="Progressing";desc="You demonstrate a good grasp of many language points. Focused practice can help address remaining gaps and improve precision.";focus="Refine complex grammar, develop vocabulary nuance, and practise reading for inference and argument.";}
 else{band="Strong performance on this diagnostic";desc="You answered most items correctly. Continue developing accuracy and apply your skills to longer, more demanding communication tasks.";focus="Extend advanced language use, broaden nuanced vocabulary, and engage with more complex reading.";}
 const goal=questions[0].opts[answers[0]],timeline=questions[1].opts[answers[1]],learning=questions[2].opts[answers[2]],time=questions[3].opts[answers[3]],availability=questions[4].opts[answers[4]];
-root.innerHTML="";root.append(el("div","diag-kicker","YOUR DIAGNOSTIC RESULTS"));root.append(el("h2","","Your next step starts here."));
+root.innerHTML="";root.append(el("div","diag-kicker",submitted?"ASSESSMENT RECEIVED BY APERTURE":"YOUR DIAGNOSTIC RESULTS"));root.append(el("h2","","Your next step starts here."));
 const score=el("div","result-score",String(correct));score.append(el("small",""," / 13"));root.append(score);root.append(el("div","result-band",band));root.append(el("p","",desc));
 const grid=el("div","result-grid");cats.forEach(c=>{const box=el("div","result-stat");box.append(el("strong","",stats[c].score+" / "+stats[c].total));box.append(el("span","",c));grid.append(box);});root.append(grid);
 const strength=Object.entries(stats).filter(([k,v])=>v.score/v.total>=.75).map(([k])=>k),needs=Object.entries(stats).filter(([k,v])=>v.score/v.total<.75).map(([k])=>k);
@@ -99,8 +129,8 @@ if(correct<=4&&program.startsWith("Examination"))recommendation+=" Your results 
 const rec=el("div","path-card");rec.append(el("h3","","Suggested programme: "+program));rec.append(el("p","",recommendation));root.append(rec);
 const prefs=el("div","path-card");prefs.append(el("h3","","Your learning preferences"));prefs.append(el("p","","Learning approach: "+learning));prefs.append(el("p","","Available study time: "+time+" per week"));prefs.append(el("p","","Live class availability: "+availability));prefs.append(el("p","","Goal timeline: "+timeline));root.append(prefs);
 root.append(el("p","diag-note","This assessment checks grammar, vocabulary, and reading only. It does not assess speaking, listening, or writing and is not an official CEFR placement or an official or predicted exam score."));
-root.append(el("p","","Ready to take the next step? Share these results and your learning preferences when you send an inquiry. APERTURE can use them to help identify a suitable learning programme."));
-const actions=el("div","result-actions");const inquire=el("a","btn","Make an inquiry ↗");inquire.href=url;actions.append(inquire);const retry=el("button","btn secondary","Retake assessment");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
+root.append(el("p","",submitted?"Thank you. APERTURE has received your assessment and contact details. The team can review your goals, preferences, and skills snapshot before following up about your learning options.":"Ready to take the next step? Submit your assessment to share your results with APERTURE."));
+const actions=el("div","result-actions");const retry=el("button","btn secondary","Retake assessment");retry.type="button";retry.addEventListener("click",()=>{step=0;Object.keys(answers).forEach(k=>delete answers[k]);render();});actions.append(retry);root.append(actions);
 }
 document.getElementById("beginBtn").addEventListener("click",()=>{step=0;render();});
 })();
